@@ -28,6 +28,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          gh release view voices-v1 >/dev/null 2>&1 || gh release create voices-v1 --title "Cori voice models" --notes "Piper voice models for Cori (en_GB), used by the Access Reading app. Training data: Cori Samuel's LibriVox recordings in NVIDIA's Hi-Fi TTS dataset, used under CC BY 4.0. Distributed as Piper voice models. Source: https://huggingface.co/rhasspy/piper-voices"
-          gh release upload voices-v1 en_GB-cori-medium.onnx en_GB-cori-high.onnx --clobber
-          gh release view voices-v1
+          repo="$GITHUB_REPOSITORY"
+          gh release view voices-v1 -R "$repo" >/dev/null 2>&1 || gh release create voices-v1 -R "$repo" --title "Cori voice models" --notes "Piper voice models for Cori (en_GB), used by the Access Reading app. Training data: Cori Samuel's LibriVox recordings in NVIDIA's Hi-Fi TTS dataset, used under CC BY 4.0. Distributed as Piper voice models. Source: https://huggingface.co/rhasspy/piper-voices"
+          gh release upload voices-v1 -R "$repo" en_GB-cori-medium.onnx en_GB-cori-high.onnx --clobber
+          gh release view voices-v1 -R "$repo"
